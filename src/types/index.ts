@@ -46,6 +46,7 @@ export interface JournalEntry {
 
 export interface AppState {
   favoriteTopics: string[];
+  favoriteWeatherTips: string[];
   attractions: Attraction[];
   currentRoute: string[] | null;
   currentRouteDate: string | null;
@@ -54,6 +55,7 @@ export interface AppState {
   journals: JournalEntry[];
   
   toggleFavoriteTopic: (topicId: string) => void;
+  toggleFavoriteWeatherTip: (tipId: string) => void;
   addAttraction: (attraction: Omit<Attraction, 'id' | 'createdAt'>) => void;
   updateAttraction: (id: string, data: Partial<Attraction>) => void;
   deleteAttraction: (id: string) => void;
@@ -101,3 +103,55 @@ export const stickerTypes = [
   '😊', '🥰', '😆', '🤔', '😴', '🤩', '😎', '🥳',
   '❤️', '💫', '✨', '🔥', '💯', '🎉', '🎊', '🏆',
 ];
+
+export type WeatherTypeKey =
+  | 'sunny'
+  | 'cloudy'
+  | 'rainy'
+  | 'thunderstorm'
+  | 'snowy'
+  | 'windy'
+  | 'foggy'
+  | 'hot'
+  | 'cold';
+
+export interface WeatherTip {
+  id: string;
+  content: string;
+  category: 'suggestion' | 'gear';
+  weatherType: WeatherTypeKey;
+}
+
+export interface WeatherType {
+  key: WeatherTypeKey;
+  name: string;
+  emoji: string;
+  description: string;
+  color: string;
+  bgColor: string;
+  tips: WeatherTip[];
+}
+
+export const weatherTypeLabels: Record<WeatherTypeKey, string> = {
+  sunny: '晴天',
+  cloudy: '多云',
+  rainy: '雨天',
+  thunderstorm: '雷雨',
+  snowy: '雪天',
+  windy: '大风',
+  foggy: '雾霾',
+  hot: '高温',
+  cold: '寒潮',
+};
+
+export const weatherTypeEmojis: Record<WeatherTypeKey, string> = {
+  sunny: '☀️',
+  cloudy: '⛅',
+  rainy: '🌧️',
+  thunderstorm: '⛈️',
+  snowy: '❄️',
+  windy: '💨',
+  foggy: '🌫️',
+  hot: '🔥',
+  cold: '🥶',
+};

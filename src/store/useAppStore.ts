@@ -32,6 +32,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       favoriteTopics: [],
+      favoriteWeatherTips: [],
       attractions: [],
       currentRoute: null,
       currentRouteDate: null,
@@ -46,6 +47,13 @@ export const useAppStore = create<AppState>()(
           favoriteTopics: state.favoriteTopics.includes(topicId)
             ? state.favoriteTopics.filter((id) => id !== topicId)
             : [...state.favoriteTopics, topicId],
+        })),
+
+      toggleFavoriteWeatherTip: (tipId: string) =>
+        set((state) => ({
+          favoriteWeatherTips: state.favoriteWeatherTips.includes(tipId)
+            ? state.favoriteWeatherTips.filter((id) => id !== tipId)
+            : [...state.favoriteWeatherTips, tipId],
         })),
 
       addAttraction: (attraction) =>
@@ -207,6 +215,7 @@ export const useAppStore = create<AppState>()(
       partialize: (state) => {
         const persisted: Record<string, unknown> = {
           favoriteTopics: state.favoriteTopics,
+          favoriteWeatherTips: state.favoriteWeatherTips,
           attractions: state.attractions,
           currentRoute: state.currentRoute,
           currentRouteDate: state.currentRouteDate,

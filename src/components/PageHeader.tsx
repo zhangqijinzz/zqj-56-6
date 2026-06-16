@@ -7,6 +7,7 @@ interface PageHeaderProps {
   emoji?: string;
   showBack?: boolean;
   rightAction?: React.ReactNode;
+  onBack?: () => void;
 }
 
 export default function PageHeader({
@@ -15,8 +16,17 @@ export default function PageHeader({
   emoji,
   showBack = true,
   rightAction,
+  onBack,
 }: PageHeaderProps) {
   const navigate = useNavigate();
+
+  const handleBack = () => {
+    if (onBack) {
+      onBack();
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <div className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-amber-100/50">
@@ -25,7 +35,7 @@ export default function PageHeader({
           <div className="flex items-center gap-3">
             {showBack && (
               <button
-                onClick={() => navigate(-1)}
+                onClick={handleBack}
                 className="w-10 h-10 flex items-center justify-center rounded-xl bg-amber-50 hover:bg-amber-100 transition-all duration-200 active:scale-95"
               >
                 <ArrowLeft className="w-5 h-5 text-amber-700" />

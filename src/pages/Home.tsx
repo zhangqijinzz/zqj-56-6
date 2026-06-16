@@ -11,12 +11,20 @@ const navItems = [
     delay: 100,
   },
   {
-    emoji: '🎲',
+    emoji: '�️',
+    title: '天气应对参考',
+    description: '晴天雨天雪天，出行建议和装备提醒一应俱全',
+    path: '/weather',
+    gradient: 'bg-gradient-to-br from-sky-400 to-blue-500',
+    delay: 150,
+  },
+  {
+    emoji: '�🎲',
     title: '路线抽签',
     description: '选择困难？让命运决定今天去哪里',
     path: '/route',
     gradient: 'bg-gradient-to-br from-emerald-400 to-teal-500',
-    delay: 200,
+    delay: 250,
   },
   {
     emoji: '✅',
@@ -24,7 +32,7 @@ const navItems = [
     description: '拍照、观察、品尝、记录，让旅途更有仪式感',
     path: '/tasks',
     gradient: 'bg-gradient-to-br from-rose-400 to-pink-500',
-    delay: 300,
+    delay: 350,
   },
   {
     emoji: '📔',
@@ -32,7 +40,7 @@ const navItems = [
     description: '用文字、贴纸和照片拼出你的旅行日记',
     path: '/journal',
     gradient: 'bg-gradient-to-br from-violet-400 to-purple-500',
-    delay: 400,
+    delay: 450,
   },
 ];
 
